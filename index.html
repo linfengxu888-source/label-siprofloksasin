@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Digital Siprofloksasin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, exact — a ward pharmacist checking a bag at the bedside.
+   IDEA: the printed infusion label, continued on screen: the same teal band, navy ink, boxed fields.
+   PICTURE: one big status block in the traffic-light colour of the bag's state, temperature and BUD countdown.
+   COLOUR and TYPE: white / teal #0b6e78 / navy #12263a, status green-amber-red; Inter with tabular figures.
+   LAYOUT: stacked like the label's panels; two columns only above 860px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1620);--ink:light-dark(#12263a,#e6eef4);--mut:light-dark(#4f6273,#9fb2c2);--line:light-dark(#c9d3dc,#24384a);--teal:light-dark(#0b6e78,#3fb6c1);--soft:light-dark(#f1f8f8,#10222d);--card:light-dark(#ffffff,#0f1d28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2{margin:0;line-height:1.08;text-wrap:balance}h2{font-size:22px;font-weight:700}
+.small{font-size:13px;color:var(--mut)}button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#0b6e78;color:#fff;padding-block:12px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.head .wrap{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.head h1{font-size:clamp(32px,6vw,48px);font-weight:800}
+.head .sub{font-size:17px;font-weight:600;margin-top:6px}
+.keras{display:flex;align-items:center;gap:10px;font-size:13px;text-align:right;flex:none}
+@media(max-width:600px){.head .wrap{flex-direction:column}.keras{text-align:left;flex-direction:row-reverse}}
+</style>
+<div class="band top"><div class="wrap"><span>Kemasan pintar berbasis IoT · pemantauan suhu &amp; BUD</span><span>Modul IOT-TMP-0001</span></div></div>
+<header class="band head" style="padding-bottom:10px"><div class="wrap">
+  <div>
+    <h1>Siprofloksasin infus 2 mg/mL</h1>
+    <div class="sub">100 mL dalam dekstrosa 5% · siap pakai · dosis tunggal</div>
+    <div class="small" style="margin-top:4px">Bets CPX26A01 · No. seri CPX0000001 · ED 30-11-2028</div>
+  </div>
+  <div class="keras"><div><b>Obat keras</b><br>Harus dengan resep dokter</div>
+    <svg width="46" height="46" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.5" fill="#d7141a" stroke="#000" stroke-width="4"/><path d="M18 5.5V52.5M18 29L41 8M24 23.5L44 49.5" stroke="#000" stroke-width="6" fill="none"/></svg>
+  </div>
+</div></header>
+
+<style>
+.status{border-radius:18px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:center;transition:background .4s}
+.status.ok{background:light-dark(#e3f5ea,#0e2a1b)}.status.warn{background:light-dark(#fff3cc,#2e2508)}.status.bad{background:light-dark(#fde2e4,#33121a)}
+.pill{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.05}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.ok .dot{background:#16a34a}.warn .dot{background:#e0a800}.bad .dot{background:#e11d2e}
+.why{margin-top:8px;font-size:16px;max-width:52ch}
+.nums{display:grid;grid-template-columns:auto auto;gap:6px 22px;margin-top:16px}
+.nums .k{font-size:13px;color:var(--mut)}.nums .v{font-size:clamp(28px,5vw,40px);font-weight:700;white-space:nowrap;line-height:1.1}
+.ring{width:min(220px,100%);aspect-ratio:1;margin-inline:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:16px}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.bud{display:flex;align-items:center;gap:8px;font-size:14px}
+.bud input{width:84px;min-height:44px;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+@media(max-width:700px){.status{grid-template-columns:1fr}.ring{width:170px}}
+</style>
+<section class="band" style="padding-top:8px"><div class="wrap">
+  <div class="status ok" id="status">
+    <div>
+      <div class="pill"><span class="dot"></span><span id="sWord">Layak pakai</span></div>
+      <div class="why" id="sWhy"></div>
+      <div class="nums">
+        <div class="k">Suhu saat ini</div><div class="k">Sisa BUD</div>
+        <div class="v" id="nTemp">–</div><div class="v" id="nBud">–</div>
+      </div>
+    </div>
+    <svg class="ring" id="ring" viewBox="0 0 200 200" role="img" aria-label="Sisa waktu BUD"></svg>
+  </div>
+  <div class="ctl">
+    <button class="btn" id="bOpen">Tandai overwrap dibuka</button>
+    <button class="btn ghost" id="bReset">Reset</button>
+    <label class="bud" for="iBud">BUD dasar <input id="iBud" type="number" min="1" max="720" step="1" value="24"> jam</label>
+  </div>
+  <p class="small" id="ctlNote" style="margin:10px 0 0">Data suhu pada halaman ini simulasi; pada sistem nyata dikirim sensor suhu + ESP32 lewat Wi-Fi rumah sakit. BUD dasar 24 jam hanya nilai contoh sampai ada data stabilitas produk.</p>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--teal);background:var(--teal);color:#fff}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.rule{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;background:var(--card)}
+.rule b{display:flex;align-items:center;gap:7px;margin-bottom:3px}.rule .dot{width:12px;height:12px}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Uji logika BUD digital</h2>
+  <p class="small" style="margin:4px 0 0">Empat skenario dari rencana evaluasi mutu (Bab 5.3). Pilih untuk melihat keputusan sistem.</p>
+  <div class="chips" id="chips"></div>
+  <div class="rules">
+    <div class="rule ok"><b><span class="dot"></span>Layak pakai</b>Suhu selalu 5–25 °C dan BUD masih berjalan.</div>
+    <div class="rule warn"><b><span class="dot"></span>Perlu verifikasi apoteker</b>Suhu sempat keluar rentang ≤ 60 menit dan tidak di atas 30 °C.</div>
+    <div class="rule bad"><b><span class="dot"></span>Tidak layak</b>Keluar rentang &gt; 60 menit, di atas 30 °C, di bawah 2 °C, atau BUD/ED terlewati.</div>
+  </div>
+  <p class="small" style="margin:8px 0 0">Ambang 60 menit dan 30 °C adalah contoh; ditetapkan final dari data stabilitas dan studi excursion.</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.stats div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.stats b{display:block;font-size:22px;white-space:nowrap}.stats span{font-size:13px;color:var(--mut)}
+.log{list-style:none;margin:12px 0 0;padding:0;border-left:2px solid var(--line)}
+.log li{position:relative;padding:0 0 14px 16px;font-size:14px}
+.log li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.log li.w::before{background:#e0a800}.log li.b::before{background:#e11d2e}
+.log time{display:block;font-size:13px;color:var(--mut)}
+</style>
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Riwayat suhu 24 jam</h2>
+    <div class="stats"><div><b id="stMin">–</b><span>Terendah</span></div><div><b id="stMax">–</b><span>Tertinggi</span></div><div><b id="stOut">–</b><span>Di luar 5–25 °C</span></div></div>
+    <div class="fig"><svg id="chart" role="img" aria-label="Grafik suhu 24 jam terakhir"></svg></div>
+    <p class="small" style="margin:6px 0 0">Data simulasi, tercatat tiap 10 menit. Area hijau = rentang penyimpanan 5–25 °C.</p>
+  </div>
+  <div>
+    <h2>Riwayat kejadian</h2>
+    <p class="small" style="margin:4px 0 0">Tercatat dengan waktu, tidak dapat diubah (integritas data).</p>
+    <ul class="log" id="log"></ul>
+  </div>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}td:first-child{color:var(--mut);width:38%}
+.notes{font-size:15px;padding-left:18px;margin:10px 0 0}.notes li{margin-bottom:6px}
+footer{background:#12263a;color:#cfd8e0;font-size:13px}
+</style>
+<section class="band" style="background:var(--soft)"><div class="wrap two">
+  <div>
+    <h2>Data produk</h2>
+    <table style="margin-top:10px"><tbody>
+      <tr><td>Komposisi / 100 mL</td><td>Siprofloksasin (sebagai laktat) setara 200 mg; dekstrosa 5 g; asam laktat; HCl pengatur pH; air untuk injeksi</td></tr>
+      <tr><td>Penyimpanan</td><td>5–25 °C, terlindung cahaya, jangan dibekukan; simpan dalam overwrap</td></tr>
+      <tr><td>No. bets / seri</td><td>CPX26A01 / CPX0000001</td></tr>
+      <tr><td>Produksi / ED</td><td>30-11-2026 / 30-11-2028</td></tr>
+      <tr><td>GTIN</td><td>09506000134352 (contoh)</td></tr>
+      <tr><td>NIE</td><td>Dalam proses registrasi</td></tr>
+    </tbody></table>
+  </div>
+  <div>
+    <h2>Aturan BUD</h2>
+    <ul class="notes">
+      <li>BUD mulai dihitung saat overwrap dibuka atau terjadi penyimpangan suhu.</li>
+      <li>BUD tidak boleh melewati ED; modul hanya memperpendek, tidak memperpanjang.</li>
+      <li>BUD berlaku untuk satu pasien.</li>
+      <li>Status digital tidak menggantikan pemeriksaan label, kejernihan larutan, dan keputusan apoteker.</li>
+      <li>Jangan gunakan bila larutan keruh, berpartikel, atau kantong bocor.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:18px"><div class="wrap">Prototipe akademik · Kelompok 1, S1 Farmasi Klinis dan Komunitas, STIKES Widya Dharma Husada · Bukan label produk terdaftar · Halaman tidak terhubung ke sensor nyata.</div></footer>
+
+<script>
+{
+const H = 3600e3, M = 60e3, ED = new Date(2028, 10, 30, 23, 59).getTime();
+const SC = [
+  {id:'live', name:'Data langsung'},
+  {id:'short', name:'Excursion singkat', exc:{from:6, mins:40, peak:27.6}, open:3},
+  {id:'long', name:'Excursion panjang', exc:{from:9, mins:300, peak:31.2}, open:8},
+  {id:'over', name:'Melewati BUD', open:'over'}
+];
+const $ = id => document.getElementById(id);
+const store = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v) }catch(e){} } };
+let sc = SC[0], budH = +(store.get('cpx-bud')) || 24, openedLive = +(store.get('cpx-open')) || null, series = [], jitter = 0;
+$('iBud').value = budH;
+
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+function build(now){
+  const r = rng(7), out = [], step = 10 * M, start = now - 24 * H;
+  for (let t = start; t <= now; t += step){
+    const hr = new Date(t).getHours() + new Date(t).getMinutes() / 60;
+    let v = 21.8 + 1.3 * Math.sin(2 * Math.PI * (hr - 9) / 24) + (r() - .5) * .5;
+    const e = sc.exc;
+    if (e){ const a = now - e.from * H, b = a + e.mins * M;
+      if (t >= a && t <= b){ const k = Math.min(1, (t - a) / (20 * M), (b - t) / (20 * M) + .35); v = v + (e.peak - v) * Math.max(0, k) } }
+    out.push({t, v: Math.round(v * 10) / 10});
+  }
+  return out;
+}
+function openedAt(now){
+  if (sc.id === 'live') return openedLive;
+  if (sc.open === 'over') return now - (budH + 1.5) * H;
+  return now - sc.open * H;
+}
+function evaluate(now){
+  const out = series.filter(p => p.v < 5 || p.v > 25), mins = out.length * 10;
+  const mx = Math.max(...series.map(p => p.v)), mn = Math.min(...series.map(p => p.v));
+  const op = openedAt(now), end = op ? Math.min(op + budH * H, ED) : null;
+  if (now > ED) return {s:'bad', w:'Tidak layak', y:'Melewati tanggal kedaluwarsa (ED).', end};
+  if (end && now > end) return {s:'bad', w:'Tidak layak', y:'BUD sudah terlewati. Jangan diberikan; pisahkan dan laporkan ke instalasi farmasi.', end};
+  if (mins > 60 || mx > 30 || mn < 2) return {s:'bad', w:'Tidak layak', y:`Suhu di luar 5–25 °C selama ${fmtDur(mins * M)} (puncak ${dec(mx)} °C). Melewati ambang; sediaan dikarantina.`, end};
+  if (mins > 0) return {s:'warn', w:'Verifikasi apoteker', y:`Suhu sempat ${dec(mx)} °C selama ${mins} menit. Apoteker menilai kelayakan berdasarkan data stabilitas sebelum diberikan.`, end};
+  if (!op) return {s:'ok', w:'Layak pakai', y:'Overwrap masih utuh; BUD belum berjalan. Berlaku tanggal kedaluwarsa 30-11-2028.', end};
+  const left = end - now;
+  return {s:'ok', w:'Layak pakai', y: left < 2 * H ? 'BUD segera berakhir — berikan atau ganti sediaan.' : 'Suhu sesuai rentang dan BUD masih berjalan.', end};
+}
+const dec = v => v.toFixed(1).replace('.', ',');
+function fmtDur(ms){ const m = Math.round(ms / M); return m >= 60 ? `${Math.floor(m / 60)} jam ${m % 60} menit` : `${m} menit` }
+function clock(ms){ const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 3600), Math.floor(s % 3600 / 60), s % 60].map(x => String(x).padStart(2, '0')).join(':') }
+const fmtT = t => new Date(t).toLocaleString('id-ID', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'});
+
+function tick(){
+  const now = Date.now(), e = evaluate(now);
+  $('status').className = 'status ' + e.s; $('sWord').textContent = e.w; $('sWhy').textContent = e.y;
+  $('nTemp').textContent = dec(series[series.length - 1].v + (sc.id === 'live' ? jitter : 0)) + ' °C';
+  const op = openedAt(now);
+  $('nBud').textContent = op ? clock(e.end - now) : 'Belum berjalan';
+  $('nBud').style.fontSize = op ? '' : '22px';
+  const frac = op ? Math.max(0, Math.min(1, (e.end - now) / (budH * H))) : 1, C = 2 * Math.PI * 84;
+  const col = {ok:'#16a34a', warn:'#e0a800', bad:'#e11d2e'}[e.s];
+  $('ring').innerHTML = `<circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="16"/>
+    <circle cx="100" cy="100" r="84" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C * frac} ${C}" transform="rotate(-90 100 100)"/>
+    <text x="100" y="96" text-anchor="middle" font-size="34" font-weight="800" fill="currentColor">${op ? Math.round(frac * 100) + '%' : 'ED'}</text>
+    <text x="100" y="124" text-anchor="middle" font-size="14" fill="currentColor" opacity=".7">${op ? 'sisa BUD' : '30-11-2028'}</text>`;
+  const live = sc.id === 'live';
+  $('bOpen').disabled = !live || !!openedLive; $('bReset').disabled = !live || !openedLive;
+}
+function renderLog(){
+  const now = Date.now(), ev = [{t: now - 30 * H, c:'', x:'Diterima instalasi farmasi RS; suhu pengiriman sesuai'}, {t: new Date(2026, 10, 30, 9, 12).getTime(), c:'', x:'Modul IoT dipasang dan dikalibrasi (±0,5 °C) saat pengemasan sekunder'}];
+  const op = openedAt(now);
+  if (op) ev.push({t: op, c:'', x:`Overwrap dibuka; BUD ${budH} jam mulai berjalan`});
+  if (op && op + budH * H < now) ev.push({t: op + budH * H, c:'b', x:'BUD berakhir; notifikasi dikirim ke perawat dan apoteker'});
+  const outPts = series.filter(p => p.v < 5 || p.v > 25);
+  if (outPts.length){ const a = outPts[0].t, mx = Math.max(...outPts.map(p => p.v));
+    ev.push({t: a, c: outPts.length * 10 > 60 ? 'b' : 'w', x:`Suhu keluar rentang (puncak ${dec(mx)} °C); alarm buzzer + notifikasi aplikasi`});
+    ev.push({t: outPts[outPts.length - 1].t + 10 * M, c:'', x:`Suhu kembali 5–25 °C setelah ${fmtDur(outPts.length * 10 * M)}`}); }
+  ev.sort((a, b) => b.t - a.t);
+  $('log').innerHTML = ev.map(e => `<li class="${e.c}"><time>${fmtT(e.t)}</time>${e.x}</li>`).join('');
+}
+function drawChart(){
+  const s = $('chart'), W = s.clientWidth, Hh = s.clientHeight; if (!W) return;
+  const L = 34, R = 10, T = 12, B = 26, lo = 0, hi = 35, t0 = series[0].t, t1 = series[series.length - 1].t;
+  const x = t => L + (t - t0) / (t1 - t0) * (W - L - R), y = v => T + (hi - v) / (hi - lo) * (Hh - T - B);
+  let g = `<rect x="${L}" y="${y(25)}" width="${W - L - R}" height="${y(5) - y(25)}" fill="#16a34a" fill-opacity=".12"/>`;
+  for (const v of [0, 5, 15, 25, 35]) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v === 5 || v === 25 ? .35 : .12}" ${v === 5 || v === 25 ? 'stroke-dasharray="4 4"' : ''}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".65">${v}°</text>`;
+  const ticks = W < 520 ? [24, 12, 0] : [24, 18, 12, 6, 0];
+  for (const h of ticks) g += `<text x="${x(t1 - h * H)}" y="${Hh - 6}" text-anchor="${h === 24 ? 'start' : h === 0 ? 'end' : 'middle'}" font-size="11" fill="currentColor" opacity=".65">${h ? '−' + h + ' j' : 'sekarang'}</text>`;
+  g += `<polyline fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round" points="${series.map(p => x(p.t).toFixed(1) + ',' + y(p.v).toFixed(1)).join(' ')}"/>`;
+  g += series.filter(p => p.v < 5 || p.v > 25).map(p => `<circle cx="${x(p.t)}" cy="${y(p.v)}" r="3.2" fill="#e11d2e"/>`).join('');
+  s.innerHTML = g;
+  const vs = series.map(p => p.v), out = vs.filter(v => v < 5 || v > 25).length * 10;
+  $('stMin').textContent = dec(Math.min(...vs)) + ' °C'; $('stMax').textContent = dec(Math.max(...vs)) + ' °C';
+  $('stOut').textContent = out ? fmtDur(out * M) : '0 menit';
+}
+function refresh(){ series = build(Date.now()); drawChart(); renderLog(); tick() }
+
+$('chips').innerHTML = SC.map(c => `<button class="chip" data-id="${c.id}" aria-pressed="${c === sc}">${c.name}</button>`).join('');
+$('chips').addEventListener('click', ev => { const b = ev.target.closest('.chip'); if (!b) return;
+  sc = SC.find(c => c.id === b.dataset.id); for (const c of $('chips').children) c.setAttribute('aria-pressed', c === b); refresh() });
+$('bOpen').addEventListener('click', () => { openedLive = Date.now(); store.set('cpx-open', String(openedLive)); refresh() });
+$('bReset').addEventListener('click', () => { openedLive = null; store.set('cpx-open', null); refresh() });
+$('iBud').addEventListener('change', () => { const v = Math.round(+$('iBud').value); budH = v >= 1 && v <= 720 ? v : 24; $('iBud').value = budH; store.set('cpx-bud', String(budH)); refresh() });
+const chartObs = new ResizeObserver(drawChart); chartObs.observe($('chart'));
+refresh();
+setInterval(tick, 1000);
+setInterval(() => { jitter = Math.round((Math.random() - .5) * 4) / 10 }, 5000);
+setInterval(refresh, 10 * M);
+}
+</script>
+</body>
+</html>
